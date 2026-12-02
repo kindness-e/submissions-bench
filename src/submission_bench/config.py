@@ -28,9 +28,9 @@ class Settings(BaseSettings):
     max_concurrency: int = 4
 
     # --- Free-tier limits (requests/min, tokens/min, requests/day) ---
-    rpm: int = 8
+    rpm: int = 5
     tpm: int = 200_000
-    rpd: int = 200
+    rpd: int = 20
     max_attempts: int = 5
     backoff_base_s: float = 2.0
     backoff_max_s: float = 60.0

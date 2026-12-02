@@ -78,7 +78,7 @@ compare.py (normalise + Hungarian list matching) ──► report.py ──► m
 
 ## Free tier and data usage
 
-- Defaults (`SB_RPM=8`, `SB_TPM=200000`, `SB_RPD=200`) sit under typical Flash free-tier limits.
+- Defaults (`SB_RPM=5`, `SB_TPM=200000`, `SB_RPD=20`) match the gemini-3.8-flash free tier observed on 2026-12-02 (the API reported 5 requests/min; the daily cap was hit after about 20 requests).
   Google changes these limits, and they vary by model and project, so check yours in AI Studio and
   adjust `.env`. If your daily quota is smaller than the dataset, the run stops cleanly with a
   message. Completed results are kept, and the next day's run resumes from the cache.
@@ -98,7 +98,7 @@ All settings are environment variables (or `.env`), defined in
 |---|---|---|
 | `GEMINI_API_KEY` | (required for uncached calls) | Free key from AI Studio |
 | `SB_MODEL` | `gemini-3.8-flash` | Gemini model ID |
-| `SB_RPM` / `SB_TPM` / `SB_RPD` | 8 / 200000 / 200 | Rate limits |
+| `SB_RPM` / `SB_TPM` / `SB_RPD` | 5 / 200000 / 20 | Rate limits |
 | `SB_MAX_CONCURRENCY` | 4 | Concurrent in-flight requests (still bounded by the limiter) |
 | `SB_THINKING_LEVEL` | unset | e.g. `low` to cut latency and output tokens on thinking models |
 | `SB_TEMPERATURE` | 0.0 | Sampling temperature |
