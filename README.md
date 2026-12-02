@@ -47,8 +47,26 @@ Development checks: `uv run pytest`, `uv run ruff check .`, `uv run mypy src`.
 
 ## Baseline results
 
-_Pending: produced by `sb all --n 30 --seed 42`. See
-[`results/baseline/report.md`](results/baseline/report.md)._
+30 submissions at "easy" difficulty (`--seed 42`), `gemini-3.5-flash-lite`, prompt `v1`,
+temperature 0. Full report: [`results/baseline/report.md`](results/baseline/report.md).
+
+| Metric | Value |
+|---|---|
+| Scored fields | 2,393 |
+| Overall field accuracy | 100.0% |
+| Submission exact-match rate | 100.0% (30 / 30) |
+| Correct / wrong / missing / hallucinated | 2,393 / 0 / 0 / 0 |
+| Extraction failures | 0 |
+| Mean input / output tokens per submission | 1,059 / 1,164 |
+| Mean latency per submission | 2.9 s |
+| Estimated cost per submission | £0.0032 |
+
+Of the 2,393 fields, 2,381 match the truth exactly. The other 12 are trade descriptions that
+differ only in letter case, which the case-insensitive comparison treats as equal. The "easy" set
+is consistent across documents, with clean formats and every field stated at least once, so a
+perfect score is expected; it validates the pipeline and the scorer rather than the model. The
+Day 2 data (noisy scans, conflicting values, missing fields) is where accuracy should start to
+separate models and prompts.
 
 ## How it works
 
@@ -96,8 +114,8 @@ All settings are environment variables (or `.env`), defined in
 | Variable | Default | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | (required for uncached calls) | Gemini API key |
-| `SB_MODEL` | `gemini-3.8-flash` | Gemini model ID |
-| `SB_RPM` / `SB_TPM` / `SB_RPD` | 5 / 200000 / 20 | Rate limits; set these to your project's quota |
+| `SB_MODEL` | `gemini-3.5-flash-lite` | Gemini model ID |
+| `SB_RPM` / `SB_TPM` / `SB_RPD` | 5 / 200000 / 200 | Rate limits; set these to your project's quota |
 | `SB_MAX_CONCURRENCY` | 4 | Concurrent in-flight requests (still bounded by the limiter) |
 | `SB_THINKING_LEVEL` | unset | e.g. `low` to cut latency and output tokens on thinking models |
 | `SB_TEMPERATURE` | 0.0 | Sampling temperature |

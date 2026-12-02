@@ -1,0 +1,142 @@
+{
+  "n_submissions": 30,
+  "n_fields": 2393,
+  "overall_field_accuracy": 1.0,
+  "submission_exact_match_rate": 1.0,
+  "outcome_counts": {
+    "correct": 2393,
+    "wrong": 0,
+    "missing": 0,
+    "hallucinated": 0
+  },
+  "extraction_status_counts": {
+    "ok": 30
+  },
+  "mean_input_tokens": 1058.7,
+  "mean_output_tokens": 1163.6,
+  "mean_latency_s": 2.9,
+  "mean_cost_gbp": 0.003216,
+  "total_cost_gbp": 0.0965,
+  "per_field_accuracy": {
+    "locations[].address.city": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].address.country": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].address.line1": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].address.postcode": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].building_value": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].business_interruption_value": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].construction": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].contents_value": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].location_id": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "locations[].year_built": {
+      "accuracy": 1.0,
+      "n": 141
+    },
+    "loss_history[].amount_paid": {
+      "accuracy": 1.0,
+      "n": 86
+    },
+    "loss_history[].cause": {
+      "accuracy": 1.0,
+      "n": 86
+    },
+    "loss_history[].date": {
+      "accuracy": 1.0,
+      "n": 86
+    },
+    "loss_history[].open": {
+      "accuracy": 1.0,
+      "n": 86
+    },
+    "cover_requested[].deductible": {
+      "accuracy": 1.0,
+      "n": 83
+    },
+    "cover_requested[].limit": {
+      "accuracy": 1.0,
+      "n": 83
+    },
+    "cover_requested[].line": {
+      "accuracy": 1.0,
+      "n": 83
+    },
+    "annual_revenue": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "broker_contact_email": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "broker_contact_name": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "currency": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "effective_date": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "employee_count": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "insured_name": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "sic_code": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "trade_description": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "trading_address.city": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "trading_address.country": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "trading_address.line1": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "trading_address.postcode": {
+      "accuracy": 1.0,
+      "n": 30
+    }
+  }
+}

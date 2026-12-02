@@ -10,7 +10,7 @@ from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The only place the default model ID lives; override with SB_MODEL.
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 class Settings(BaseSettings):
@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     # --- Rate limits (requests/min, tokens/min, requests/day) ---
     rpm: int = 5
     tpm: int = 200_000
-    rpd: int = 20
+    rpd: int = 200
     max_attempts: int = 5
     backoff_base_s: float = 2.0
     backoff_max_s: float = 60.0
