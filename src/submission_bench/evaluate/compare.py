@@ -54,6 +54,7 @@ FUZZY_FIELDS = frozenset(
 )
 CODE_FIELDS = frozenset({"postcode", "sic_code", "broker_contact_email", "location_id"})
 LIST_FIELDS = ("cover_requested", "locations", "loss_history")
+LOSS_DATE_WINDOW_DAYS = 30  # loss dates further apart than this score 0 date similarity
 
 
 @dataclass(frozen=True)
@@ -117,7 +118,9 @@ def _location_sim(t: BaseModel, p: BaseModel) -> float:
 def _loss_sim_factory(rel_tol: float) -> Callable[[BaseModel, BaseModel], float]:
     def sim(t: BaseModel, p: BaseModel) -> float:
         td, pd_ = getattr(t, "date", None), getattr(p, "date", None)
-        date_score = max(0.0, 1 - abs((td - pd_).days) / 30) if td and pd_ else 0.0
+        date_score = (
+            max(0.0, 1 - abs((td - pd_).days) / LOSS_DATE_WINDOW_DAYS) if td and pd_ else 0.0
+        )
         ta, pa = getattr(t, "amount_paid", None), getattr(p, "amount_paid", None)
         amount_score = float(ta is not None and pa is not None and money_equal(ta, pa, rel_tol))
         return (date_score + amount_score) / 2

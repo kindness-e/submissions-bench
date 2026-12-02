@@ -101,7 +101,9 @@ def render_markdown(run_id: str, model: str, prompt_version: str, metrics: dict[
         f"| Submission exact-match rate | {metrics['submission_exact_match_rate']:.1%} |",
         f"| Correct / wrong / missing / hallucinated | {oc['correct']} / {oc['wrong']} / "
         f"{oc['missing']} / {oc['hallucinated']} |",
-        f"| Extraction status | {metrics['extraction_status_counts']} |",
+        "| Extraction status | "
+        + ", ".join(f"{k}: {v}" for k, v in metrics["extraction_status_counts"].items())
+        + " |",
         f"| Mean input / output tokens | {metrics['mean_input_tokens']:.0f} / "
         f"{metrics['mean_output_tokens']:.0f} |",
         f"| Mean latency | {metrics['mean_latency_s']:.2f} s |",
