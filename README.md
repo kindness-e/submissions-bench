@@ -13,14 +13,16 @@ inception date, requested covers and limits, building and contents values, five 
 into the underwriting system. LLMs can do this re-keying, but placement decisions need to know
 *which* fields to trust. This project builds the extraction step and, more importantly, the
 harness that measures it: accuracy per field, a failure taxonomy, and (on the roadmap) calibrated
-confidence and source grounding. Everything is synthetic. Ground truth is generated first and then
-rendered into messy documents, so every document has perfect labels.
+confidence and source grounding.
 
-## Quick start 
+All data is synthetic. Ground truth is generated first and then rendered into messy documents, so
+every document has perfect labels. Company and person names come from Faker, broker emails use
+`*.example` domains, and no real insurers or customers appear.
+
+## Quick start
 
 1. Install [uv](https://docs.astral.sh/uv/).
-2. Get a free Gemini API key at [Google AI Studio](https://aistudio.google.com/apikey). Sign in
-   with a Google account and choose **Create API key**. No billing is needed.
+2. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
 3. Configure and run:
 
 ```bash
@@ -29,10 +31,9 @@ uv sync
 uv run sb all --n 30 --seed 42
 ```
 
-This generates 30 submissions, extracts them (one Gemini call each, rate-limited to stay inside the
-free tier) and writes `results/baseline/report.md`. Re-running makes **zero** API calls, because
-every response is cached in `data/cache/`. If the run is interrupted, re-running resumes where it
-stopped.
+This generates 30 submissions, extracts each with a single rate-limited Gemini call, and writes
+`results/baseline/report.md`. Every response is cached in `data/cache/`, so re-running makes zero
+API calls, and an interrupted run resumes where it stopped.
 
 Individual steps:
 
@@ -46,7 +47,7 @@ Development checks: `uv run pytest`, `uv run ruff check .`, `uv run mypy src`.
 
 ## Baseline results
 
-_Pending: produced by `sb all --n 30 --seed 42` once a `GEMINI_API_KEY` is configured. See
+_Pending: produced by `sb all --n 30 --seed 42`. See
 [`results/baseline/report.md`](results/baseline/report.md)._
 
 ## How it works
@@ -64,30 +65,28 @@ to_domain() ──► predictions.jsonl (streamed, fsync'd, resumable)
 compare.py (normalise + Hungarian list matching) ──► report.py ──► metrics.json, report.md, chart
 ```
 
+- **Synthetic data:** a seeded generator produces internally consistent submissions (revenue
+  plausible for headcount, 1–8 locations, 0–6 losses). Each is rendered as an email (3 templates),
+  a proposal PDF (2 layouts) and an SOV workbook with varied headers, column order and totals rows.
+  `meta.json` records every rendering choice.
+- **Extraction:** one structured-output call per submission. The output is validated with
+  Pydantic and converted to the domain schema; on a validation failure the call is retried once
+  with the error appended, and a second failure is recorded rather than crashing the run.
 - **Field outcomes:** `correct`, `wrong`, `missing` (truth present, prediction null) and
   `hallucinated` (truth null, prediction present). A field that is null on both sides counts as
   correct: the model rightly abstained.
-- **Normalisation:** money within 0.5% relative tolerance; dates exact; names, addresses and free
+- **Normalisation:** money within 0.5% relative tolerance; dates exact; names, addresses and other
   text fuzzy (rapidfuzz token-sort ≥ 0.9); postcodes, SIC codes, emails and IDs whitespace- and
   case-insensitive; enums exact.
 - **Lists:** locations (by address), losses (by date + amount) and covers (by line) are aligned with
   `scipy.optimize.linear_sum_assignment`. Unmatched truth items score as missing; spurious
   predicted items score as hallucinated.
-- **Cost:** the run is free. The report also shows what it *would* cost on the paid tier, using
-  the configurable rates `SB_INPUT_COST_PER_MTOK_GBP` and `SB_OUTPUT_COST_PER_MTOK_GBP`.
-
-## Free tier and data usage
-
-- Defaults (`SB_RPM=5`, `SB_TPM=200000`, `SB_RPD=20`) match the gemini-3.8-flash free tier observed on 2026-12-02 (the API reported 5 requests/min; the daily cap was hit after about 20 requests).
-  Google changes these limits, and they vary by model and project, so check yours in AI Studio and
-  adjust `.env`. If your daily quota is smaller than the dataset, the run stops cleanly with a
-  message. Completed results are kept, and the next day's run resumes from the cache.
-- On a 429, the client honours the server's `RetryInfo` delay, falls back to exponential backoff
-  with jitter (at most 5 attempts), and stops immediately on a per-day quota error.
-- **Data usage:** Google may use free-tier Gemini API inputs and outputs to improve its products.
-  That is acceptable here **only because every document is synthetic**: names come from Faker,
-  brokers use `*.example` domains, and there are no real insurers or customers. Do not point this
-  at real submissions on the free tier.
+- **Reliability:** an async limiter enforces requests/min, tokens/min and requests/day over a
+  rolling window. On a 429 the client honours the server's `RetryInfo` delay, otherwise it backs
+  off exponentially with jitter (at most 5 attempts), and it stops cleanly when the daily quota is
+  exhausted, keeping completed results for the next run.
+- **Metrics:** overall and per-field accuracy, outcome counts, per-submission exact-match rate, and
+  mean tokens, latency and estimated cost per submission.
 
 ## Configuration
 
@@ -96,12 +95,13 @@ All settings are environment variables (or `.env`), defined in
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | (required for uncached calls) | Free key from AI Studio |
+| `GEMINI_API_KEY` | (required for uncached calls) | Gemini API key |
 | `SB_MODEL` | `gemini-3.8-flash` | Gemini model ID |
-| `SB_RPM` / `SB_TPM` / `SB_RPD` | 5 / 200000 / 20 | Rate limits |
+| `SB_RPM` / `SB_TPM` / `SB_RPD` | 5 / 200000 / 20 | Rate limits; set these to your project's quota |
 | `SB_MAX_CONCURRENCY` | 4 | Concurrent in-flight requests (still bounded by the limiter) |
 | `SB_THINKING_LEVEL` | unset | e.g. `low` to cut latency and output tokens on thinking models |
 | `SB_TEMPERATURE` | 0.0 | Sampling temperature |
+| `SB_INPUT_COST_PER_MTOK_GBP` / `SB_OUTPUT_COST_PER_MTOK_GBP` | 0.40 / 2.40 | Token rates for the cost estimate |
 
 ## Roadmap
 

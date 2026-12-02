@@ -60,8 +60,8 @@ def compute_metrics(
         "mean_input_tokens": round(float(calls["input_tokens"].mean()), 1),
         "mean_output_tokens": round(float(calls["output_tokens"].mean()), 1),
         "mean_latency_s": round(float(calls["latency_s"].mean()), 2),
-        "mean_paid_tier_cost_gbp": round(float(calls["cost_gbp"].mean()), 6),
-        "total_paid_tier_cost_gbp": round(float(calls["cost_gbp"].sum()), 4),
+        "mean_cost_gbp": round(float(calls["cost_gbp"].mean()), 6),
+        "total_cost_gbp": round(float(calls["cost_gbp"].sum()), 4),
         "per_field_accuracy": per_field.round({"accuracy": 4}).to_dict("index"),
     }
 
@@ -107,8 +107,8 @@ def render_markdown(run_id: str, model: str, prompt_version: str, metrics: dict[
         f"| Mean input / output tokens | {metrics['mean_input_tokens']:.0f} / "
         f"{metrics['mean_output_tokens']:.0f} |",
         f"| Mean latency | {metrics['mean_latency_s']:.2f} s |",
-        f"| Would cost on the paid tier | £{metrics['mean_paid_tier_cost_gbp']:.4f} per "
-        f"submission (£{metrics['total_paid_tier_cost_gbp']:.2f} total; actual spend £0) |",
+        f"| Estimated cost | £{metrics['mean_cost_gbp']:.4f} per submission "
+        f"(£{metrics['total_cost_gbp']:.2f} total) |",
         "",
         "## 10 worst fields",
         "",

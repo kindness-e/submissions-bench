@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     thinking_level: str | None = None  # e.g. "low"; None = model default
     max_concurrency: int = 4
 
-    # --- Free-tier limits (requests/min, tokens/min, requests/day) ---
+    # --- Rate limits (requests/min, tokens/min, requests/day) ---
     rpm: int = 5
     tpm: int = 200_000
     rpd: int = 20
@@ -35,9 +35,9 @@ class Settings(BaseSettings):
     backoff_base_s: float = 2.0
     backoff_max_s: float = 60.0
     output_token_allowance: int = 3_000  # reserved per request when planning TPM usage
-    chars_per_token: float = 4.0  # cheap token estimate for planning
+    chars_per_token: float = 4.0  # offline token estimate for planning
 
-    # --- Paid-tier rates used only for the "would cost" estimate (GBP per 1M tokens) ---
+    # --- Token rates for the cost estimate (GBP per 1M tokens) ---
     input_cost_per_mtok_gbp: float = 0.40
     output_cost_per_mtok_gbp: float = 2.40
 

@@ -79,7 +79,7 @@ class RateLimiter:
     """Async limiter for requests/min, tokens/min and requests/day.
 
     Uses a rolling 60 s window rather than a classic token bucket: a full bucket can burst up to
-    2x the limit inside one minute, which free-tier quotas reject. `clock`/`sleep` are injectable
+    2x the limit inside one minute, which provider quotas reject. `clock`/`sleep` are injectable
     so tests can drive time deterministically.
     """
 
@@ -142,7 +142,7 @@ class RateLimiter:
 
 
 def estimate_tokens(text: str, chars_per_token: float) -> int:
-    """Cheap, offline token estimate used for rate-limit planning."""
+    """Offline token estimate used for rate-limit planning."""
     return max(1, int(len(text) / chars_per_token))
 
 

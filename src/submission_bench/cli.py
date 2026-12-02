@@ -44,7 +44,7 @@ def _folders(settings: Settings) -> list[Path]:
 def _gemini_factory(settings: Settings) -> GeminiClient:
     if settings.gemini_api_key is None:
         typer.secho(
-            "GEMINI_API_KEY is not set and some responses are not cached. Get a free key at "
+            "GEMINI_API_KEY is not set and some responses are not cached. Create a key at "
             "https://aistudio.google.com/apikey and put it in .env (see .env.example).",
             fg="red",
             err=True,
