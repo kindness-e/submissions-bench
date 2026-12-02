@@ -16,7 +16,7 @@ harness that measures it: accuracy per field, a failure taxonomy, and (on the ro
 confidence and source grounding. Everything is synthetic. Ground truth is generated first and then
 rendered into messy documents, so every document has perfect labels.
 
-## Quick start (free, £0)
+## Quick start 
 
 1. Install [uv](https://docs.astral.sh/uv/).
 2. Get a free Gemini API key at [Google AI Studio](https://aistudio.google.com/apikey). Sign in
