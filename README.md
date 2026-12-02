@@ -121,18 +121,3 @@ All settings are environment variables (or `.env`), defined in
 | `SB_TEMPERATURE` | 0.0 | Sampling temperature |
 | `SB_INPUT_COST_PER_MTOK_GBP` / `SB_OUTPUT_COST_PER_MTOK_GBP` | 0.40 / 2.40 | Token rates for the cost estimate |
 
-## Roadmap
-
-- **Day 1 (done):** synthetic data → extraction → field-level evaluation → report, at "easy"
-  difficulty.
-- **Day 2:** harder data (scanned/noisy PDFs with OCR, conflicting values across documents, missing
-  fields) and an error taxonomy in the report.
-- **Day 3:** per-field confidence (self-consistency over k samples plus cross-model agreement), a
-  calibration curve, a coverage-vs-accuracy curve and an auto-accept threshold.
-- **Day 4:** source grounding (each field cites a source span, verified in code) and business-rule
-  validators (TIV = sum of SOV, future effective date), with hallucination rate before and after.
-- **Day 5:** a GitHub Action that runs the cached eval on PRs and fails on regressions; Groq and
-  Ollama clients; a cross-model/prompt comparison of accuracy, cost and latency.
-- **Day 6:** a market-selection agent over fictional insurer appetite guides, with labelled
-  evaluation.
-- **Day 7:** a Streamlit review UI that highlights low-confidence fields with citations.
